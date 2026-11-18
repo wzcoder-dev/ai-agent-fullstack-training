@@ -1,0 +1,2 @@
+{"type":"tool_execution_start","toolCallId":"call_00_qcKwnksSeeRbYZIP5skp2087","toolName":"read","observedAt":"2026-11-18T14:28:10.056Z","summary":"读取 demo.txt"}
+{"type":"tool_execution_end","toolCallId":"call_00_qcKwnksSeeRbYZIP5skp2087","toolName":"read","observedAt":"2026-11-18T14:28:10.060Z","durationMs":3.49,"isError":false}

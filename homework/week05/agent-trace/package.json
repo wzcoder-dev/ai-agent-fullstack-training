@@ -1,0 +1,40 @@
+{
+  "name": "week05-agent-trace",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/web.mjs dev",
+    "build": "vue-tsc --noEmit && node scripts/web.mjs build",
+    "preview": "node scripts/web.mjs preview",
+    "lint": "eslint src/App.vue scripts/*.mjs tests/*.mjs --max-warnings 0 && vue-tsc --noEmit && node --check src/trace-extension.ts",
+    "test": "node --test tests/trace-*.test.mjs",
+    "test:web": "node --test tests/web.test.mjs",
+    "coverage": "node scripts/coverage.mjs",
+    "capture:demo": "node scripts/capture-demo.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.45"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@jridgewell/trace-mapping": "0.3.31",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "eslint-plugin-vue": "10.12.1",
+    "globals": "17.14.0",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3",
+    "v8-to-istanbul": "9.3.0",
+    "vue-eslint-parser": "10.4.2",
+    "vue-tsc": "3.0.1"
+  },
+  "overrides": {
+    "@vue/language-core@3.0.1": {
+      "minimatch": "11.0.1"
+    }
+  }
+}
