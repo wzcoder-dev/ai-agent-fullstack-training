@@ -1,0 +1,28 @@
+# LiteLLM 模型网关配置（以只读方式挂载到 /app/config.yaml）
+# 逻辑模型名 deepseek-flash 映射到 DeepSeek OpenAI 兼容接口；
+# 厂商 API Key 仅通过环境变量注入 gateway 容器。
+
+model_list:
+  - model_name: deepseek-flash
+    litellm_params:
+      model: os.environ/DEEPSEEK_UPSTREAM_MODEL
+      api_base: os.environ/DEEPSEEK_API_BASE
+      api_key: os.environ/DEEPSEEK_API_KEY
+      timeout: 120
+      max_retries: 1
+    model_info:
+      id: deepseek-flash-primary
+      input_cost_per_token: 0.0000003
+      output_cost_per_token: 0.0000012
+
+litellm_settings:
+  drop_params: true
+  set_verbose: false
+  request_timeout: 120
+  telemetry: false
+  # 开启 Prometheus 指标导出（不开启时 /metrics 会返回 404）
+  callbacks: ["prometheus"]
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  alerting: []

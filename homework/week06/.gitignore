@@ -1,0 +1,17 @@
+# 本地环境变量与凭据文件（严禁提交到版本管理）
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+prometheus/gateway-token
+
+# Agent 构建产物、依赖与本地运行数据
+agent/node_modules/
+agent/dist/
+agent/data/
+*.log
+
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "name": "week06-pi-agent-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Week 06 PI Agent HTTP service with LiteLLM gateway integration and Prometheus metrics",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "0.87.1",
+    "@earendil-works/pi-ai": "0.87.1",
+    "prom-client": "15.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.4",
+    "typescript": "5.9.3"
+  }
+}

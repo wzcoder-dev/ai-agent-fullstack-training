@@ -1,0 +1,35 @@
+# Prometheus 抓取配置（以只读方式挂载到 /etc/prometheus/prometheus.yml）
+# 所有业务服务均通过 Compose 内部网络服务名访问。
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: week06-pi-agent
+
+scrape_configs:
+  # 1. Prometheus 自采集（容器内 localhost 指向自身）
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+        labels:
+          service: prometheus
+
+  # 2. LiteLLM 网关指标（从启动时生成的受限权限文件读取 Bearer token）
+  - job_name: gateway
+    metrics_path: /metrics
+    bearer_token_file: /tmp/gateway-token
+    static_configs:
+      - targets: ["gateway:4000"]
+        labels:
+          layer: gateway
+          service: gateway
+
+  # 3. PI Agent HTTP 服务指标
+  - job_name: agent
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["agent:8080"]
+        labels:
+          layer: agent
+          service: agent

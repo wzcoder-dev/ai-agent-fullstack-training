@@ -1,0 +1,348 @@
+{
+  "uid": "week06-pi-agent-overview",
+  "title": "PI Agent & LiteLLM Gateway Overview",
+  "tags": ["week06", "pi-agent", "litellm", "prometheus"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "editable": true,
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Gateway 累计请求数",
+      "description": "LiteLLM 网关处理的累计请求总数（litellm_proxy_total_requests_metric_total）。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "graphMode": "area",
+        "colorMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(litellm_proxy_total_requests_metric_total)",
+          "legendFormat": "gateway requests"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Gateway 累计 Token 用量",
+      "description": "LiteLLM 网关统计的累计总 Token 数（litellm_total_tokens_metric_total）。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "graphMode": "area",
+        "colorMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(litellm_total_tokens_metric_total)",
+          "legendFormat": "total tokens"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Agent 累计运行数",
+      "description": "PI Agent 处理的累计运行次数（agent_runs_total）。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null },
+              { "color": "green", "value": 1 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "graphMode": "area",
+        "colorMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(agent_runs_total)",
+          "legendFormat": "agent runs"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Agent 平均运行耗时 (ms)",
+      "description": "基于 agent_run_duration_ms 直方图计算的单次平均耗时（毫秒）。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 10000 },
+              { "color": "red", "value": 30000 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"] },
+        "graphMode": "area",
+        "colorMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(agent_run_duration_ms_sum) / clamp_min(sum(agent_run_duration_ms_count), 1)",
+          "legendFormat": "avg duration (ms)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Gateway 请求数与累计趋势（按状态码）",
+      "description": "LiteLLM 网关请求累计走势，便于对比单次验收前后的请求增长。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "always"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status_code, requested_model) (litellm_proxy_total_requests_metric_total)",
+          "legendFormat": "{{requested_model}} ({{status_code}})"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Gateway Token 用量与估算成本 (USD)",
+      "description": "LiteLLM 网关统计的输入/输出 Token 与累计花费。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "always"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "spend (USD)" },
+            "properties": [
+              { "id": "unit", "value": "currencyUSD" },
+              { "id": "decimals", "value": 6 },
+              { "id": "custom.axisPlacement", "value": "right" }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(litellm_input_tokens_metric_total)",
+          "legendFormat": "input tokens"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(litellm_output_tokens_metric_total)",
+          "legendFormat": "output tokens"
+        },
+        {
+          "refId": "C",
+          "expr": "sum(litellm_spend_metric_total)",
+          "legendFormat": "spend (USD)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Agent 运行数（按租户与状态）",
+      "description": "按 tenant 与 status 维度拆分的 PI Agent 运行次数。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "showPoints": "always"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (tenant, status) (agent_runs_total)",
+          "legendFormat": "{{tenant}} / {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Agent 耗时分位 (P50 / P95, ms) 与失败数",
+      "description": "展示单次运行耗时分布（毫秒）以及失败运行数。",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "week06-prometheus"
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "always"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "failed runs" },
+            "properties": [
+              { "id": "unit", "value": "short" },
+              { "id": "custom.axisPlacement", "value": "right" }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": { "displayMode": "list", "placement": "bottom" },
+        "tooltip": { "mode": "multi" }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(agent_run_duration_ms_bucket[5m])))",
+          "legendFormat": "P50 duration (ms)"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(agent_run_duration_ms_bucket[5m])))",
+          "legendFormat": "P95 duration (ms)"
+        },
+        {
+          "refId": "C",
+          "expr": "sum(agent_runs_total{status=\"failed\"}) or vector(0)",
+          "legendFormat": "failed runs"
+        }
+      ]
+    }
+  ]
+}
